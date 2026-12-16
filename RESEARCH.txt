@@ -34,3 +34,11 @@ that this is the first such fix ever made.
 
 The separate dungeon MAP/gem disappearance bug is not yet independently
 reproduced or resolved in our renderer. Do not claim that specific bug fixed.
+
+CP17 independently verified original dungeon-map object loss (both Gem
+and Cleric MAP). Actual original map display clears sprite memory, and
+return redraws only dungeon walls. The new 17-byte repair requests the
+existing full redraw and preserves registers/flags. Both paths retain all
+15 visible ladder records and the exact dungeon-area pixels. Mesen also
+confirmed native Gem return and a subsequent turn. No other mod's code was
+used. Exact standalone output CRC32 70046DCA, final credits 168/168.
