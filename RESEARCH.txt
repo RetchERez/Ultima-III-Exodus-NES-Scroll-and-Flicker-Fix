@@ -1,0 +1,36 @@
+ULTIMA III NES RENDERER INDEPENDENT COMPARISON
+2026-12-16
+
+Publicly documented competing mods:
+- Fox Cunning: Ultima: Exodus Remastered v2.06, 2020. Release archive retrieved from Zophar's Domain:
+  https://www.zophar.net/hacks/nes/ultima-exodus/Ultima-Exodus-Remastered-1171.html
+  Release notes state that tile-drawing and chest creation were rewritten for compressed maps.
+  Changelog documents a distinct bug: dungeon sprites disappearing after viewing the map by gem or Cleric MAP spell.
+- Ludmeister: A New Exodus v1.0, 2012, character and gameplay rebalance:
+  https://jeffludwig.com/ultima3/download.php
+- Ultima Exodus: Graphics Improvement:
+  https://www.zophar.net/hacks/nes/ultima-exodus/ultima-exodus-graphics-improvement.html
+
+Applied Remastered's original v2.06 VCDIFF with an independent Python decoder.
+Only the original iNES header was normalized to the expected 0x12 mapper
+flags and trailing header zeros; no PRG content was changed. Verified decoded
+Adler32 39784E24, CRC32 E8EB3105, Mapper 1, 256 KiB PRG, no four-screen flag.
+No third-party patch or ROM is included.
+
+Native QuickNES same earned battery, controllers only, six tiles north from
+(42,22) to (42,16). Compared the top and bottom 16 rows of each of the 15
+intermediate frames in the first scroll transition against the spatially
+shifted stationary frames before/after. Remastered: 15/15 frames with
+unexpected edge pixels; 33,466 total mismatched edge pixel observations.
+Standalone 3F988E3A: 0/15 frames, zero mismatched pixels.
+Controlled native Royal City extended sprite-limit test:
+Original: 162/291 samples had missing party quadrant entries.
+Remastered: 161/281 samples had missing party quadrant entries.
+Standalone: 1/730 samples (map initialization, pending render queue).
+Routes diverge in timing and NPC graphics/layout; the counts describe sampled
+frames, not a whole-game flicker frequency. These tests distinguish the two
+specific original-game renderer fixes from Remastered. They do not establish
+that this is the first such fix ever made.
+
+The separate dungeon MAP/gem disappearance bug is not yet independently
+reproduced or resolved in our renderer. Do not claim that specific bug fixed.

@@ -4,7 +4,7 @@
 
 [Download BPS and readme ZIP](Ultima_III_Exodus_NES_Scroll_and_Flicker_Fix_v1.0.zip)
 
-Standalone patch for the original USA NES game. See [readme.txt](readme.txt) for installation, tested behavior, and limitations.
+Standalone patch for the original USA NES game. See [readme.txt](readme.txt) for installation and test scope; see [RESEARCH.txt](RESEARCH.txt) for the independent comparison to Remastered v2.06.
 
 Standalone visual fix for the original USA NES game. It is not Vice & Virtue.
 
@@ -55,5 +55,10 @@ Mesen: native original-game final puzzle from a genuine earned checkpoint,
 four correct cards, timed castle escape, ending, and all 168 credit lines.
 No uninterrupted new-game-to-credits standalone playthrough or physical
 hardware test performed. Private target, no public distribution yet.
+
+KNOWN SEPARATE ORIGINAL BUG
+Remastered v2.06 documents dungeon sprites disappearing after viewing a
+dungeon map through a gem or Cleric MAP spell. This separate bug has not
+been specifically verified or fixed by this release.
 
 No ROM, BIOS, emulator, or original game assets are included in the ZIP.
