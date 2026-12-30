@@ -1,63 +1,37 @@
-ULTIMA III: EXODUS NES VISUAL FIXES v1.0
-By RetchERezzed
-PRIVATE EMULATOR EDITION
+# Ultima III: Exodus NES Visual Fixes
 
-Standalone visual fix for the original USA NES game. It is not Vice & Virtue.
+**Smoother map scrolling and less flicker for the original NES game.** v1.0 by RetchERezzed.
 
-FEATURES
-- Full 256x240 viewport: separate video pages replace the inherited vertical
-  terrain alias. Incoming terrain is prepared before smooth scrolling.
-- Horizontal movement, command windows and the STATUS screen use the
-  matching video page.
-- Removes the original artificial whole-actor overflow blanking.
-- Fixes late video writes that corrupted the overworld during status and
-  command-window drawing, and affected certain dialogue redraws.
-- Repairs the original missing dungeon-object sprites after closing the
-  map displayed by a Gem or the Cleric MAP spell.
-- Preserves original maps, artwork, text, music, rules, items and story.
-- The native timed castle escape does not consume time during the additional
-  renderer preparation. No changes to the original card puzzle or ending.
+Only the picture is fixed. Maps, artwork, text, music, rules, items and story stay as they were. It is separate from [Ultima: Vice & Virtue](https://github.com/RetchERez/Ultima-Vice-and-Virtue), so use one or the other.
 
-INSTALLATION
-Apply the included BPS to a personally obtained clean, headered USA NES ROM.
-Source CRC32: AF09AF09
-Source size: 262160 bytes
-Output CRC32: F10336E9
-Output size: 524304 bytes
-Output SHA256: 24edb55fde38df6571cc14880cf5113e54d8fedc540901a457a75c07e0d2f06f
-BPS SHA256: f786e857ece0cc32b46064ffea1e6919848ddf09706adae3731df1d94a06cd33
-Do not stack with Vice & Virtue or another hack.
+**[Download the latest version](https://github.com/RetchERez/Ultima-III-Exodus-NES-Scroll-and-Flicker-Fix/releases/latest)**
 
-REQUIREMENTS AND LIMITATIONS
-Use an emulator compatible with MMC3/mapper 4, 8 KB CHR RAM, battery SRAM
-and four-screen nametable memory. Disable the eight-sprites-per-scanline
-limit (use an extended/unlimited sprite setting) for the full flicker fix.
-A real NES has a fixed eight-sprite-per-scanline limit. This release is not
-a physical-cartridge compatibility claim. The mapper was converted and
-PRG expanded from 256 KB to 512 KB to accommodate the renderer.
-Movement still animates in native 16-pixel smooth steps, but additional
-terrain preparation makes walking slower. Windows also reveal progressively
-more slowly because native video updates are split across additional frames. The new escape-timer compensation
-excludes preparation frames. Unmodified game data is preserved, not exact
-real-time timing. Old emulator save states are not compatible; back up
-battery saves and use native in-game saves.
+## What it fixes
 
-TESTED ON EXACT F10336E9 BUILD
-QuickNES: earned native battery reload; six-tile north and south routes;
-manual overworld menu open and close; Royal City entry and traversal.
-The preceding release caused severe terrain corruption during status
-drawing. Its worst adjacent-frame terrain differences outside the menu
-were 15,777 and 16,630 pixels; this build measured at most 436 and 312
-pixels on the tested stationary north/menu and south/status traces.
-Native Gem and Cleric MAP spell both preserve all 15 visible ladder
-sprite records, with identical dungeon viewport before and after return
-and unchanged 1-Gem/55-MP cost (controlled inventory fixtures).
-Mesen: original-game four-Card puzzle from an earned altar checkpoint,
-timed escape, native ending and all 168 credit lines. Independent dungeon
-trace verified Gem return and turning. Broader timing coverage on the
-shared Vice & Virtue renderer is documented in the CP18 QA report.
-This is not exhaustive: every menu combination, campaign route, and
-physical cartridge remains unverified. Normal black loading transitions
-and progressive window drawing are retained, not bugs.
+- **Map scrolling:** new terrain is ready before the screen moves, instead of popping in
+- **Flicker:** the game no longer hides whole characters when the screen gets busy
+- **Overworld glitches:** opening the status screen or a command window no longer corrupts the map
+- **Dungeon objects:** ladders and other objects come back after you close the map from a Gem or the Cleric MAP spell
 
-No ROM, BIOS, emulator, or original game assets are included in the ZIP.
+## Installation
+
+1. Get your own unmodified copy of Ultima III: Exodus (USA) with an iNES header, CRC32 AF09AF09
+2. Apply the BPS patch with [Flips](https://github.com/Alcaro/Flips/releases); the result has CRC32 F10336E9
+3. Turn off the sprite limit in your emulator for the full flicker fix
+
+The emulator needs MMC3 with 8 KB CHR RAM and four-screen memory.
+
+## Good to know
+
+- Walking is slower and windows open more slowly, because the picture work is spread over more frames
+- The timed castle escape does not count the extra time
+- Old emulator save states do not work; in-game saves do, but back them up first
+- Tested in QuickNES and Mesen; a real NES and a full playthrough are not tested yet
+
+Details are in the [readme](readme.txt), the [test report](CP18_Visual_QA.txt) and the [research notes](RESEARCH.txt). `build.py` builds the patched game from your own copy.
+
+---
+
+Unofficial fan project. Ownership, reuse and warranty: [legal notice](LEGAL.md)
+
+*AI-Directed by Retch

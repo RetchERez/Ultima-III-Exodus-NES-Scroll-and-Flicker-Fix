@@ -1,6 +1,6 @@
 ULTIMA III: EXODUS NES VISUAL FIXES v1.0
 By RetchERezzed
-PRIVATE EMULATOR EDITION
+EMULATOR EDITION
 
 Standalone visual fix for the original USA NES game. It is not Vice & Virtue.
 
